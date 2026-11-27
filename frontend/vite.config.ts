@@ -1,0 +1,23 @@
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: {
+      "/molecule": "http://127.0.0.1:8080",
+      "/sequence": "http://127.0.0.1:8080",
+      "/health": "http://127.0.0.1:8080",
+      "/tutor": "http://127.0.0.1:8080",
+    },
+  },
+  build: {
+    outDir: "../static",
+    emptyOutDir: true,
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.ts",
+    restoreMocks: true,
+  },
+});

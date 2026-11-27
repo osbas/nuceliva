@@ -1,0 +1,29 @@
+# Registro de Copilot
+
+- Se creó el scaffold inicial de Àtom siguiendo los requisitos del taller: API FastAPI, lógica científica separada, interfaz HTML/JavaScript y despliegue en contenedor compatible con Cloud Run.
+- Las secuencias aceptan minúsculas normalizándolas a mayúsculas. La traducción usa el código genético estándar, conserva `*` para codones de terminación e ignora bases finales que no completan un codón.
+- La respuesta de secuencia incluye `warning` con el número de bases finales omitidas, o `null` cuando no se omitió ninguna.
+- Los límites se validan en los modelos de solicitud: SMILES de hasta 500 caracteres y ADN de hasta 10 000 bases.
+- La interfaz pasó a React/TypeScript con Vite y pnpm, pruebas de componentes y validación de respuestas de API; Docker compila el frontend por separado del runtime Python.
+- Se añadieron CI, Ruff, mypy y una etapa de pruebas Python 3.12. La imagen de ejecución instala solo dependencias runtime.
+- Los laboratorios incluyen descriptores químicos adicionales, similitud Morgan/Tanimoto, traducción en seis marcos y búsqueda acotada de ORFs.
+- Se añadió una ruta guiada y un tutor Groq opcional; las preguntas se envían al proveedor al consultar y los datos biomoleculares solo con consentimiento por acción.
+- Los proyectos usan un esquema JSON versionado y se guardan/importan/exportan en el navegador; no se añadió persistencia de servidor ni cuentas.
+- Las cuotas de Groq se aplican en memoria por instancia y no son un límite de facturación; la clave debe inyectarse desde el entorno o Secret Manager, nunca desde el código o cliente web.
+- La ruta guiada incluye mini-lecciones con objetivos, experimentos, resultados esperados, glosario y preguntas de reflexión; la interfaz explica límites científicos en cada laboratorio.
+- El laboratorio de secuencias acepta un registro FASTA con metadatos visibles y valida por separado el máximo de 10 000 bases y 500 caracteres de descripción.
+- Se añadieron GC por ventanas configurables (incluida la última ventana parcial) y búsqueda de motivos IUPAC en ambas hebras, con respuestas acotadas.
+- Se añadió alineamiento global de pares de secuencias con puntuaciones visibles y un límite de tamaño por entrada para mantener el uso de recursos acotado.
+- Se añadió búsqueda de subestructuras SMARTS en RDKit con consultas y coincidencias acotadas e índices de átomos explicados desde 1.
+- Los resultados básicos de moléculas y secuencias registran versión de Àtom, herramienta científica, método, parámetros y referencias; esta procedencia queda dentro del proyecto exportado.
+- Las mini-lecciones ahora incluyen autoevaluaciones locales con retroalimentación explicativa, sin enviar respuestas ni datos de aprendizaje al servidor.
+- Los proyectos versionados conservan ahora comparaciones moleculares, búsquedas SMARTS y los resultados avanzados de secuencias junto con sus entradas y parámetros; los laboratorios restauran esos análisis al cargar un proyecto.
+- Se añadieron pruebas de integración que analizan, guardan, exportan, importan y restauran los resultados ampliados del proyecto.
+- Se documentó la procedencia de fixtures moleculares contrastados con PubChem y de secuencias sintéticas basadas en la tabla genética estándar; se añadieron pruebas de invariantes para secuencias, ORFs de la hebra negativa, IUPAC, similitud y alineamiento.
+- El laboratorio de secuencias ahora muestra una tabla accesible que relaciona codones, posiciones y aminoácidos e identifica las bases incompletas omitidas.
+- Se añadieron lecciones sobre GC/motivos, alineamientos y verificación de respuestas generadas, además de un gráfico local de GC por ventanas.
+- Se añadieron contratos offline de tutoría para escenarios sintéticos de límites científicos e inyección de instrucciones; no se presentan como evaluación de calidad de respuestas reales.
+- CI ahora audita dependencias Python y pnpm, y Dependabot revisa actualizaciones semanales. Los diagnósticos inválidos de SMILES/SMARTS se silencian para evitar que RDKit escriba entradas biomoleculares en logs.
+- Se documentaron guías para principiantes, evaluación/operación y despliegue con costo visible; el tutor queda deshabilitado en despliegues públicos sin autenticación.
+- Se añadió una comprobación axe-core para problemas de accesibilidad detectables en DOM; contraste visual y navegación completa por teclado quedan como verificación manual de publicación.
+- Se mejoró el indicador de foco con el color de acento y se validaron ratios de contraste de la paleta principal; una prueba recorre por teclado el consentimiento y el envío del tutor.

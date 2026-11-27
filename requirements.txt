@@ -1,0 +1,5 @@
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+rdkit==2026.9.2
+biopython==1.88
+groq==1.7.0

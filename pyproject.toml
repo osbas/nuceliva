@@ -1,0 +1,22 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["app"]
+strict = true
+ignore_missing_imports = true
+
+# RDKit and Biopython do not expose complete stubs for these scientific calls.
+[[tool.mypy.overrides]]
+module = ["app.chem", "app.seq"]
+disable_error_code = ["attr-defined", "no-untyped-call"]

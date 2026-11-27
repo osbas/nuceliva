@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "molecular_reference": "PubChem PUG REST records: ethanol CID 702 and aspirin CID 2244; only formula and rounded molecular weight are used as independent cross-checks. PubChem/depositor terms may apply; consult the upstream records before redistributing beyond these minimal factual test values.",
+    "sequence_reference": "Short sequences are synthetic test vectors authored for Àtom, not copied from biological records. Expected translations use the NCBI Standard Genetic Code, translation table 1.",
+    "method_references": [
+      "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ethanol/property/MolecularFormula,MolecularWeight/JSON",
+      "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/property/MolecularFormula,MolecularWeight/JSON",
+      "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi#SG1",
+      "https://www.rdkit.org/docs/GettingStartedInPython.html"
+    ]
+  },
+  "molecules": [
+    {
+      "id": "ethanol",
+      "smiles": "CCO",
+      "formula": "C2H6O",
+      "molecular_weight_g_mol": 46.07
+    },
+    {
+      "id": "aspirin",
+      "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+      "formula": "C9H8O4",
+      "molecular_weight_g_mol": 180.16
+    }
+  ],
+  "sequences": [
+    {
+      "id": "methionine-alanine",
+      "sequence": "ATGGCC",
+      "gc_content_percent": 66.667,
+      "reverse_complement": "GGCCAT",
+      "protein": "MA",
+      "warning": null
+    },
+    {
+      "id": "methionine-stop",
+      "sequence": "ATGTAA",
+      "gc_content_percent": 16.667,
+      "reverse_complement": "TTACAT",
+      "protein": "M*",
+      "warning": null
+    },
+    {
+      "id": "glycine-proline",
+      "sequence": "CCCGGG",
+      "gc_content_percent": 100.0,
+      "reverse_complement": "CCCGGG",
+      "protein": "PG",
+      "warning": null
+    }
+  ],
+  "substructure_search": {
+    "target_smiles": "CCO",
+    "query_smarts": "O",
+    "expected_atom_matches": [[3]]
+  },
+  "sequence_exploration": {
+    "sequence": "ATGATGCAT",
+    "window_size": 4,
+    "step": 4,
+    "motif": "ATG",
+    "expected_windows": [
+      {"start": 1, "end": 4, "gc_content": 25.0, "is_partial": false},
+      {"start": 5, "end": 8, "gc_content": 50.0, "is_partial": false},
+      {"start": 9, "end": 9, "gc_content": 0.0, "is_partial": true}
+    ],
+    "expected_motif_occurrences": [
+      {"start": 1, "end": 3, "strand": "+"},
+      {"start": 4, "end": 6, "strand": "+"},
+      {"start": 7, "end": 9, "strand": "-"}
+    ]
+  },
+  "pairwise_alignment": {
+    "sequence_a": "ATGCC",
+    "sequence_b": "ATGACC",
+    "expected_aligned_a": "ATG-CC",
+    "expected_aligned_b": "ATGACC",
+    "expected_score": 4.0,
+    "expected_matches": 5,
+    "expected_mismatches": 0,
+    "expected_gaps": 1,
+    "expected_identity_percent": 83.333
+  }
+}
