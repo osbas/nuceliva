@@ -34,7 +34,7 @@ jobs:
         run: pnpm lint && pnpm typecheck && pnpm test && pnpm audit --audit-level moderate && pnpm build
         working-directory: frontend
       - name: Check Python
-        run: ruff check app tests && ruff format --check app tests && pip-audit -r requirements-dev.txt && mypy app && pytest --cov=app --cov-report=term-missing
+        run: ruff check app tests && ruff format --check app tests && pip-audit -r requirements-dev.txt && mypy app && python -m pytest --cov=app --cov-report=term-missing
       - name: Build container
         run: docker build -t nuceliva-ci .
       - name: Run tests in Python 3.12 container

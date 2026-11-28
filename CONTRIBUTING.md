@@ -21,7 +21,7 @@ pnpm --dir frontend build
 ruff check app tests
 ruff format --check app tests
 mypy app
-pytest
+python -m pytest
 ```
 
 Describe el propósito del cambio, las pruebas ejecutadas y cualquier limitación o referencia relevante. No incluyas llaves, tokens ni secretos en commits o capturas.

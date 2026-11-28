@@ -67,7 +67,7 @@ ruff check app tests
 ruff format --check app tests
 pip-audit -r requirements-dev.txt
 mypy app
-pytest --cov=app --cov-report=term-missing
+python -m pytest --cov=app --cov-report=term-missing
 ```
 
 ## Docker y Cloud Run

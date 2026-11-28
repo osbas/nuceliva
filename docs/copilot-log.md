@@ -28,3 +28,4 @@
 - Se añadió una comprobación axe-core para problemas de accesibilidad detectables en DOM; contraste visual y navegación completa por teclado quedan como verificación manual de publicación.
 - Se mejoró el indicador de foco con el color de acento y se validaron ratios de contraste de la paleta principal; una prueba recorre por teclado el consentimiento y el envío del tutor.
 - Se preparó el repositorio para colaboración académica pública con licencias diferenciadas para código y documentación, metadatos de citación y guías de contribución, conducta y reporte responsable de vulnerabilidades.
+- CI y las guías ejecutan pytest como `python -m pytest` para que el paquete local `app` se importe de forma consistente.
