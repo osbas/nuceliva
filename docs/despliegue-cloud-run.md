@@ -1,6 +1,6 @@
 # Despliegue educativo en Cloud Run
 
-Esta guía despliega Àtom como servicio público para los laboratorios deterministas. No se garantiza costo cero ni un límite rígido de USD 10: los presupuestos de Google Cloud generan alertas, no apagan automáticamente todos los recursos.
+Esta guía despliega Nuceliva como servicio público para los laboratorios deterministas. No se garantiza costo cero ni un límite rígido de USD 10: los presupuestos de Google Cloud generan alertas, no apagan automáticamente todos los recursos.
 
 ## Requisitos
 
@@ -14,15 +14,15 @@ Desde la carpeta `atom/`, define el proyecto y la región:
 ```bash
 PROJECT_ID="tu-id-de-proyecto"
 REGION="us-central1"
-SERVICE="atom"
+SERVICE="nuceliva"
 gcloud config set project "$PROJECT_ID"
 ```
 
 Construye y prueba antes de publicar:
 
 ```bash
-docker build -t atom .
-docker run --rm -p 8080:8080 -e PORT=8080 atom
+docker build -t nuceliva .
+docker run --rm -p 8080:8080 -e PORT=8080 nuceliva
 ```
 
 En otra terminal, comprueba `http://localhost:8080/health` y abre `http://localhost:8080/`.

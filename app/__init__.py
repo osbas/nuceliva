@@ -1,3 +1,3 @@
-"""Àtom bioinformatics application package."""
+"""Nuceliva bioinformatics application package."""
 
 __version__ = "1.0.0"

@@ -148,7 +148,7 @@ function App() {
             <span />
           </div>
           <div>
-            <h1>Àtom</h1>
+            <h1>Nuceliva</h1>
             <p className="intro">
               Bioinformática paso a paso. Explora moléculas y secuencias, compara resultados y guarda
               tus análisis en este navegador.

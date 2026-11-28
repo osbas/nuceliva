@@ -12,11 +12,11 @@ Estudiantes y personas que aprenden química molecular y bioinformática en espa
 
 ## Product Purpose
 
-Àtom permite explorar moléculas y secuencias, comprender los resultados de análisis deterministas y guardar el trabajo localmente. El éxito significa que una persona puede completar un recorrido de aprendizaje, ejecutar herramientas científicas y relacionar cada resultado con su método y sus límites sin crear una cuenta.
+Nuceliva permite explorar moléculas y secuencias, comprender los resultados de análisis deterministas y guardar el trabajo localmente. El éxito significa que una persona puede completar un recorrido de aprendizaje, ejecutar herramientas científicas y relacionar cada resultado con su método y sus límites sin crear una cuenta.
 
 ## Positioning
 
-Àtom combina laboratorios educativos de química y secuencias con resultados reproducibles, procedencia visible y almacenamiento local. Los cálculos principales usan RDKit y Biopython y no dependen del tutor de IA.
+Nuceliva combina laboratorios educativos de química y secuencias con resultados reproducibles, procedencia visible y almacenamiento local. Los cálculos principales usan RDKit y Biopython y no dependen del tutor de IA.
 
 ## Operating Context
 
@@ -34,7 +34,7 @@ La aplicación se usa en el navegador de escritorio o móvil. Incluye laboratori
 
 ## Brand Commitments
 
-El nombre del producto es Àtom. La identidad debe conservar la claridad técnica y científica, el español como idioma principal y el carácter educativo de la interfaz.
+El nombre del producto es Nuceliva. La identidad debe conservar la claridad técnica y científica, el español como idioma principal y el carácter educativo de la interfaz.
 
 ## Evidence on Hand
 

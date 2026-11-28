@@ -161,7 +161,7 @@ async function postJson<T>(path: string, value: unknown, schema: z.ZodType<T>): 
     if (caught instanceof DOMException && caught.name === "AbortError") {
       throw new Error("La solicitud tardó demasiado. Revisa la conexión e inténtalo de nuevo.");
     }
-    throw new Error("No se pudo conectar con Àtom. Revisa tu conexión e inténtalo de nuevo.");
+    throw new Error("No se pudo conectar con Nuceliva. Revisa tu conexión e inténtalo de nuevo.");
   } finally {
     window.clearTimeout(timeoutId);
   }

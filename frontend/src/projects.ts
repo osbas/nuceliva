@@ -83,5 +83,6 @@ export type SequenceProject = z.infer<typeof sequenceProjectSchema>;
 export type MoleculeComparisonProject = z.infer<typeof moleculeComparisonProjectSchema>;
 export type MoleculeSubstructureProject = z.infer<typeof moleculeSubstructureProjectSchema>;
 
-export const PROJECT_STORAGE_KEY = "atom-project-v1";
+export const PROJECT_STORAGE_KEY = "nuceliva-project-v1";
+export const LEGACY_PROJECT_STORAGE_KEY = "atom-project-v1";
 export const MAX_PROJECT_FILE_SIZE = 1_000_000;

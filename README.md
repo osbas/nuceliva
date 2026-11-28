@@ -1,6 +1,6 @@
-# Àtom
+# Nuceliva
 
-Àtom es una plataforma educativa en español para explorar química molecular y bioinformática paso a paso. Usa Python 3.12, FastAPI, RDKit, Biopython y una interfaz React/TypeScript compilada con Vite y administrada exclusivamente con pnpm.
+Nuceliva es una plataforma educativa en español para explorar química molecular y bioinformática paso a paso. Usa Python 3.12, FastAPI, RDKit, Biopython y una interfaz React/TypeScript compilada con Vite y administrada exclusivamente con pnpm.
 
 ## Funciones
 
@@ -22,6 +22,14 @@ El tutor usa Groq solo si `GROQ_API_KEY` está configurada en el servidor. La pr
 Los fixtures de referencia, sus fuentes y el alcance de las pruebas científicas se documentan en [Validación científica reproducible](docs/scientific-validation.md). Los casos de secuencia son sintéticos; las comprobaciones no sustituyen validación biológica independiente.
 
 Guías: [ruta para principiantes](docs/guia-principiantes.md), [despliegue en Cloud Run](docs/despliegue-cloud-run.md) y [evaluación, seguridad y operación](docs/evaluacion-y-operaciones.md).
+
+## Licencia y cita
+
+El código fuente se distribuye bajo la licencia MIT (`LICENSE`). La documentación y el contenido educativo originales © 2026 Nuceliva contributors se comparten bajo CC BY 4.0 (`LICENSE-DOCS`), salvo donde se indique otra licencia. Las fuentes Atkinson Hyperlegible conservan su licencia OFL en `frontend/public/fonts/OFL.txt`. Para citar el proyecto, consulta `CITATION.cff`.
+
+## Contribuir
+
+Se aceptan contribuciones educativas y técnicas. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para reproducir las comprobaciones y documentar cambios científicos. Usa ejemplos sintéticos y no publiques credenciales, secuencias sensibles ni datos personales. Para reportar una vulnerabilidad, sigue [SECURITY.md](SECURITY.md), no abras un issue público con detalles explotables.
 
 ## Desarrollo local
 
@@ -67,15 +75,15 @@ pytest --cov=app --cov-report=term-missing
 Construye y ejecuta localmente:
 
 ```bash
-docker build -t atom .
-docker run --rm -p 8080:8080 -e PORT=8080 atom
+docker build -t nuceliva .
+docker run --rm -p 8080:8080 -e PORT=8080 nuceliva
 ```
 
 El build compila la interfaz con pnpm en una etapa Node separada; la imagen de runtime contiene solo Python y los archivos estáticos. Para ejecutar las pruebas dentro de Python 3.12:
 
 ```bash
-docker build --target test -t atom-test .
-docker run --rm atom-test
+docker build --target test -t nuceliva-test .
+docker run --rm nuceliva-test
 ```
 
 La publicación rápida siguiente permite acceso público y debe mantenerse **sin `GROQ_API_KEY`**. El endpoint de tutoría no tiene autenticación de usuario; consulta la [guía de despliegue y costos](docs/despliegue-cloud-run.md) antes de activar el tutor.
@@ -83,7 +91,7 @@ La publicación rápida siguiente permite acceso público y debe mantenerse **si
 Para desplegar desde el código fuente con el `Dockerfile` incluido, configura `gcloud` para el proyecto correcto y ejecuta:
 
 ```bash
-gcloud run deploy atom \
+gcloud run deploy nuceliva \
   --source . \
   --region us-central1 \
   --allow-unauthenticated \

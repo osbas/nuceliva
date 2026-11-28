@@ -6,7 +6,7 @@ Aceptada.
 
 ## Contexto
 
-Àtom debe pasar de una página estática con formularios a laboratorios interactivos y una ruta de aprendizaje modular. La interfaz necesita contratos explícitos con la API, pruebas de componentes y una compilación reproducible para Cloud Run.
+Nuceliva debe pasar de una página estática con formularios a laboratorios interactivos y una ruta de aprendizaje modular. La interfaz necesita contratos explícitos con la API, pruebas de componentes y una compilación reproducible para Cloud Run.
 
 ## Decisión
 

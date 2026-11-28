@@ -36,6 +36,6 @@ jobs:
       - name: Check Python
         run: ruff check app tests && ruff format --check app tests && pip-audit -r requirements-dev.txt && mypy app && pytest --cov=app --cov-report=term-missing
       - name: Build container
-        run: docker build -t atom-ci .
+        run: docker build -t nuceliva-ci .
       - name: Run tests in Python 3.12 container
-        run: docker build --target test -t atom-test . && docker run --rm atom-test
+        run: docker build --target test -t nuceliva-test . && docker run --rm nuceliva-test

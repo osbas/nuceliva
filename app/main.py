@@ -1,4 +1,4 @@
-"""FastAPI endpoints for Àtom."""
+"""FastAPI endpoints for Nuceliva."""
 
 import os
 from dataclasses import asdict
@@ -33,7 +33,7 @@ STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(
-    title="Àtom",
+    title="Nuceliva",
     description="Plataforma educativa para explorar química molecular y bioinformática.",
 )
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

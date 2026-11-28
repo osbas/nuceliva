@@ -1,6 +1,6 @@
-# Guía para empezar en Àtom
+# Guía para empezar en Nuceliva
 
-Àtom es un laboratorio educativo: RDKit y Biopython hacen los cálculos deterministas; el tutor de IA es opcional y no sustituye esos resultados. Puedes completar la ruta sin una cuenta ni enviar datos a un proveedor externo.
+Nuceliva es un laboratorio educativo: RDKit y Biopython hacen los cálculos deterministas; el tutor de IA es opcional y no sustituye esos resultados. Puedes completar la ruta sin una cuenta ni enviar datos a un proveedor externo.
 
 ## 1. Explora una molécula
 

@@ -13,7 +13,7 @@ function jsonResponse(body: unknown, status = 200): Response {
   } as Response;
 }
 
-describe("Àtom learning labs", () => {
+describe("Nuceliva learning labs", () => {
   beforeEach(() => {
     fetchMock.mockReset();
     vi.stubGlobal("fetch", fetchMock);
@@ -109,14 +109,25 @@ describe("Àtom learning labs", () => {
     expect(await screen.findByRole("status")).toHaveTextContent(
       "Proyecto guardado solo en este navegador.",
     );
-    expect(window.localStorage.getItem("atom-project-v1")).toContain('"smiles":"CCO"');
-    expect(window.localStorage.getItem("atom-project-v1")).toContain('"app_version":"1.0.0"');
+    const savedProject = window.localStorage.getItem("nuceliva-project-v1");
+    if (savedProject === null) {
+      throw new Error("Expected the Nuceliva project to be saved.");
+    }
+    expect(savedProject).toContain('"smiles":"CCO"');
+    expect(savedProject).toContain('"app_version":"1.0.0"');
+    window.localStorage.setItem("atom-project-v1", savedProject);
+    window.localStorage.removeItem("nuceliva-project-v1");
     fireEvent.change(screen.getByRole("textbox", { name: "Estructura SMILES" }), {
       target: { value: "CO" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Cargar guardado" }));
+    expect(
+      await screen.findByText("Proyecto antiguo cargado y migrado a Nuceliva."),
+    ).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Estructura SMILES" })).toHaveValue("CCO");
     expect(screen.getByText("46.069 g/mol")).toBeInTheDocument();
+    expect(window.localStorage.getItem("nuceliva-project-v1")).toContain('"smiles":"CCO"');
+    expect(window.localStorage.getItem("atom-project-v1")).toBeNull();
   });
 
   it("finds a SMARTS substructure and shows atom locations", async () => {
@@ -397,7 +408,7 @@ describe("Àtom learning labs", () => {
       .mockResolvedValueOnce(jsonResponse(exploration))
       .mockResolvedValueOnce(jsonResponse(alignment));
     vi.stubGlobal("URL", {
-      createObjectURL: vi.fn(() => "blob:atom-project"),
+      createObjectURL: vi.fn(() => "blob:nuceliva-project"),
       revokeObjectURL: vi.fn(),
     });
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
@@ -434,7 +445,7 @@ describe("Àtom learning labs", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Guardar en este navegador" }));
     await screen.findByText("Proyecto guardado solo en este navegador.");
-    const savedProject = JSON.parse(window.localStorage.getItem("atom-project-v1") ?? "{}");
+    const savedProject = JSON.parse(window.localStorage.getItem("nuceliva-project-v1") ?? "{}");
     expect(savedProject.molecule_comparison.smiles_a).toBe("CCO");
     expect(savedProject.molecule_substructure.query_smarts).toBe("O");
     expect(savedProject.sequence.features.result.frames["1"]).toBe("MA");
@@ -462,7 +473,7 @@ describe("Àtom learning labs", () => {
 
     fireEvent.change(screen.getByLabelText("Importar JSON"), {
       target: {
-        files: [new File([JSON.stringify(savedProject)], "atom-project.json", {
+        files: [new File([JSON.stringify(savedProject)], "nuceliva-project.json", {
           type: "application/json",
         })],
       },
@@ -510,7 +521,7 @@ describe("Àtom learning labs", () => {
     fireEvent.click(screen.getByRole("button", { name: "Analizar molécula" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "No se pudo conectar con Àtom",
+      "No se pudo conectar con Nuceliva",
     );
   });
 

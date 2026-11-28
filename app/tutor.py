@@ -14,7 +14,7 @@ LESSONS: dict[str, tuple[str, list[str]]] = {
     "molecule-basics": (
         "RDKit calcula descriptores a partir de una estructura SMILES. La regla de Lipinski "
         "usa cuatro criterios: peso molecular <= 500 Da, logP <= 5, donadores de hidrógeno "
-        "<= 5 y aceptores de hidrógeno <= 10; Àtom permite una violación. Los enlaces "
+        "<= 5 y aceptores de hidrógeno <= 10; Nuceliva permite una violación. Los enlaces "
         "rotables no son uno de esos cuatro criterios. La regla es una heurística y no "
         "demuestra seguridad ni eficacia clínica.",
         [
@@ -23,7 +23,7 @@ LESSONS: dict[str, tuple[str, list[str]]] = {
         ],
     ),
     "dna-basics": (
-        "Àtom acepta ADN con bases A, C, G y T. El contenido GC es (G + C) / longitud "
+        "Nuceliva acepta ADN con bases A, C, G y T. El contenido GC es (G + C) / longitud "
         "de la secuencia por 100. La traducción estándar lee tripletes llamados codones; "
         "un codón de parada se representa con *. Las bases finales que no completan un "
         "triplete se omiten y se notifican.",
@@ -33,7 +33,7 @@ LESSONS: dict[str, tuple[str, list[str]]] = {
         ],
     ),
     "similarity": (
-        "Àtom compara fingerprints Morgan (radio 2, 2048 bits) con la similitud de "
+        "Nuceliva compara fingerprints Morgan (radio 2, 2048 bits) con la similitud de "
         "Tanimoto, que compara los bits compartidos con la unión de bits. El resultado "
         "describe similitud de fingerprints; no demuestra que dos moléculas tengan la "
         "misma actividad biológica.",

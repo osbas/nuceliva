@@ -1,6 +1,6 @@
 # Registro de Copilot
 
-- Se creó el scaffold inicial de Àtom siguiendo los requisitos del taller: API FastAPI, lógica científica separada, interfaz HTML/JavaScript y despliegue en contenedor compatible con Cloud Run.
+- Se creó el scaffold inicial de Nuceliva siguiendo los requisitos del taller: API FastAPI, lógica científica separada, interfaz HTML/JavaScript y despliegue en contenedor compatible con Cloud Run.
 - Las secuencias aceptan minúsculas normalizándolas a mayúsculas. La traducción usa el código genético estándar, conserva `*` para codones de terminación e ignora bases finales que no completan un codón.
 - La respuesta de secuencia incluye `warning` con el número de bases finales omitidas, o `null` cuando no se omitió ninguna.
 - Los límites se validan en los modelos de solicitud: SMILES de hasta 500 caracteres y ADN de hasta 10 000 bases.
@@ -15,7 +15,7 @@
 - Se añadieron GC por ventanas configurables (incluida la última ventana parcial) y búsqueda de motivos IUPAC en ambas hebras, con respuestas acotadas.
 - Se añadió alineamiento global de pares de secuencias con puntuaciones visibles y un límite de tamaño por entrada para mantener el uso de recursos acotado.
 - Se añadió búsqueda de subestructuras SMARTS en RDKit con consultas y coincidencias acotadas e índices de átomos explicados desde 1.
-- Los resultados básicos de moléculas y secuencias registran versión de Àtom, herramienta científica, método, parámetros y referencias; esta procedencia queda dentro del proyecto exportado.
+- Los resultados básicos de moléculas y secuencias registran versión de Nuceliva, herramienta científica, método, parámetros y referencias; esta procedencia queda dentro del proyecto exportado.
 - Las mini-lecciones ahora incluyen autoevaluaciones locales con retroalimentación explicativa, sin enviar respuestas ni datos de aprendizaje al servidor.
 - Los proyectos versionados conservan ahora comparaciones moleculares, búsquedas SMARTS y los resultados avanzados de secuencias junto con sus entradas y parámetros; los laboratorios restauran esos análisis al cargar un proyecto.
 - Se añadieron pruebas de integración que analizan, guardan, exportan, importan y restauran los resultados ampliados del proyecto.
@@ -27,3 +27,4 @@
 - Se documentaron guías para principiantes, evaluación/operación y despliegue con costo visible; el tutor queda deshabilitado en despliegues públicos sin autenticación.
 - Se añadió una comprobación axe-core para problemas de accesibilidad detectables en DOM; contraste visual y navegación completa por teclado quedan como verificación manual de publicación.
 - Se mejoró el indicador de foco con el color de acento y se validaron ratios de contraste de la paleta principal; una prueba recorre por teclado el consentimiento y el envío del tutor.
+- Se preparó el repositorio para colaboración académica pública con licencias diferenciadas para código y documentación, metadatos de citación y guías de contribución, conducta y reporte responsable de vulnerabilidades.

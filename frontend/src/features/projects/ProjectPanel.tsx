@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from "react";
 import {
   MAX_PROJECT_FILE_SIZE,
+  LEGACY_PROJECT_STORAGE_KEY,
   PROJECT_STORAGE_KEY,
   projectSchema,
   type ProjectSnapshot,
@@ -38,12 +39,26 @@ export function ProjectPanel({ project, onLoad }: Props) {
   function loadLocally() {
     try {
       const saved = window.localStorage.getItem(PROJECT_STORAGE_KEY);
-      if (!saved) {
+      const legacySaved = saved === null
+        ? window.localStorage.getItem(LEGACY_PROJECT_STORAGE_KEY)
+        : null;
+      const projectJson = saved ?? legacySaved;
+      if (projectJson === null) {
         throw new Error("No hay un proyecto guardado en este navegador.");
       }
-      onLoad(parseProject(saved));
+      onLoad(parseProject(projectJson));
       setError(null);
-      setMessage("Proyecto cargado desde este navegador.");
+      if (legacySaved !== null) {
+        try {
+          window.localStorage.setItem(PROJECT_STORAGE_KEY, legacySaved);
+          window.localStorage.removeItem(LEGACY_PROJECT_STORAGE_KEY);
+          setMessage("Proyecto antiguo cargado y migrado a Nuceliva.");
+        } catch {
+          setMessage("Proyecto cargado; se conserva el guardado anterior porque no se pudo migrar.");
+        }
+      } else {
+        setMessage("Proyecto cargado desde este navegador.");
+      }
     } catch (caught: unknown) {
       setError(caught instanceof Error ? caught.message : "No se pudo cargar el proyecto.");
       setMessage(null);
@@ -61,7 +76,7 @@ export function ProjectPanel({ project, onLoad }: Props) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "atom-project.json";
+    link.download = "nuceliva-project.json";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -107,7 +122,7 @@ export function ProjectPanel({ project, onLoad }: Props) {
         </label>
       </div>
       <p className="field-hint">
-        Los proyectos se guardan localmente y contienen las entradas y resultados; no se suben a Àtom.
+        Los proyectos se guardan localmente y contienen las entradas y resultados; no se suben a Nuceliva.
         No importes archivos de fuentes desconocidas.
       </p>
       {message && <p className="success-message" role="status">{message}</p>}

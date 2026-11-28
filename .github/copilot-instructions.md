@@ -1,4 +1,4 @@
-# Instrucciones de Copilot para Àtom
+# Instrucciones de Copilot para Nuceliva
 
 ## Stack y estructura
 
@@ -23,7 +23,7 @@
 - `POST /sequence/explore` calcula GC por ventanas y busca motivos IUPAC en ambas hebras (`N` representa cualquier base); limita cada tipo de resultado a 1 000 elementos y señala truncamiento.
 - `POST /sequence/align` hace alineamiento global con puntuaciones explícitas y limita cada secuencia a 1 000 bases para acotar tiempo y memoria.
 - `POST /tutor` es opcional; requiere una pregunta y una lección permitida. El contexto biomolecular solo se puede adjuntar con consentimiento explícito para esa solicitud.
-- Los proyectos exportados/importados deben incluir versión de esquema, fechas, entradas, resultados y procedencia (versión de Àtom, herramientas, método, parámetros y referencias); el almacenamiento inicial es local al navegador, nunca en el servidor.
+- Los proyectos exportados/importados deben incluir versión de esquema, fechas, entradas, resultados y procedencia (versión de Nuceliva, herramientas, método, parámetros y referencias); el almacenamiento inicial es local al navegador, nunca en el servidor.
 - Las mini-lecciones deben incluir autoevaluaciones formativas con explicación inmediata; estas respuestas no se envían a la API ni se guardan en el servidor.
 
 ## Calidad y seguridad

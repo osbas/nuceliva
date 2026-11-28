@@ -2,7 +2,7 @@
   "schema_version": 1,
   "provenance": {
     "molecular_reference": "PubChem PUG REST records: ethanol CID 702 and aspirin CID 2244; only formula and rounded molecular weight are used as independent cross-checks. PubChem/depositor terms may apply; consult the upstream records before redistributing beyond these minimal factual test values.",
-    "sequence_reference": "Short sequences are synthetic test vectors authored for Àtom, not copied from biological records. Expected translations use the NCBI Standard Genetic Code, translation table 1.",
+    "sequence_reference": "Short sequences are synthetic test vectors authored for Nuceliva, not copied from biological records. Expected translations use the NCBI Standard Genetic Code, translation table 1.",
     "method_references": [
       "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ethanol/property/MolecularFormula,MolecularWeight/JSON",
       "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/property/MolecularFormula,MolecularWeight/JSON",

@@ -10,7 +10,7 @@ export function AnalysisProvenanceDetails({ provenance }: Props) {
   return (
     <details className="learning-note provenance-details">
       <summary>Procedencia del cálculo</summary>
-      <p>Àtom {provenance.app_version}</p>
+      <p>Nuceliva {provenance.app_version}</p>
       <p>
         <strong>Método:</strong> {provenance.method}
       </p>

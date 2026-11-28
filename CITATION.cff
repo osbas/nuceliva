@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use Nuceliva in teaching, research, or derivative work, please cite this repository."
+title: "Nuceliva"
+type: software
+authors:
+  - name: "Nuceliva contributors"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/osbas/nuceliva"
+url: "https://github.com/osbas/nuceliva"
+keywords:
+  - bioinformatics
+  - cheminformatics
+  - education
+  - scientific-reproducibility

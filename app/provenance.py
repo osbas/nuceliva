@@ -23,7 +23,7 @@ def build_provenance(
     parameters: dict[str, str | int | float],
     references: list[str],
 ) -> AnalysisProvenance:
-    """Create a provenance record with the current Àtom version."""
+    """Create a provenance record with the current Nuceliva version."""
     return AnalysisProvenance(
         app_version=__version__,
         scientific_tools={tool_name: tool_version},

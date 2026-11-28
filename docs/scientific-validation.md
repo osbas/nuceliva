@@ -5,7 +5,7 @@ Las pruebas son vectores de regresión pequeños y deterministas; no descargan d
 ## Procedencia y licencia de los fixtures
 
 - Los casos de moléculas usan etanol (PubChem CID 702) y aspirina (PubChem CID 2244). Se contrastan solo la fórmula molecular y la masa molecular redondeada, mediante la API PUG REST de PubChem. No se copian descripciones, imágenes ni anotaciones de depositantes. PubChem puede incluir contenido con condiciones de terceros: consulta los registros y sus términos actuales antes de reutilizar estos valores fuera de las pruebas.
-- Las secuencias `ATGGCC`, `ATGTAA` y `CCCGGG` son ejemplos sintéticos escritos para Àtom; no proceden de una base de datos de secuencias y no representan muestras biológicas. Las traducciones esperadas siguen el código genético estándar, tabla 1.
+- Las secuencias `ATGGCC`, `ATGTAA` y `CCCGGG` son ejemplos sintéticos escritos para Nuceliva; no proceden de una base de datos de secuencias y no representan muestras biológicas. Las traducciones esperadas siguen el código genético estándar, tabla 1.
 - Las fuentes del método y los registros están declaradas en `tests/fixtures/scientific-reference-cases.json`. Los fixtures guardan los resultados usados como referencia para que el test no dependa de servicios externos.
 
 ## Qué comprueban las pruebas
