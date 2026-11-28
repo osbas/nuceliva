@@ -158,8 +158,7 @@ export function LearningPath() {
 
   return (
     <section className="learning-path" aria-labelledby="learning-path-title">
-      <div>
-        <p className="eyebrow">Ruta guiada</p>
+      <div className="learning-heading">
         <h2 id="learning-path-title">Aprende haciendo</h2>
         <p className="learning-intro">
           Recorre los temas en orden. Cada herramienta muestra tanto el resultado como sus límites.

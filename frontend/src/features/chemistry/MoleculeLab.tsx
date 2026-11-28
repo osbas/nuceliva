@@ -50,7 +50,7 @@ export function MoleculeLab({ initial, onAnalyzed }: Props) {
         </div>
       </div>
 
-      <form className="lab-form" onSubmit={handleSubmit}>
+      <form aria-busy={loading} className="lab-form" onSubmit={handleSubmit}>
         <label htmlFor="smiles">Estructura SMILES</label>
         <textarea
           autoComplete="off"
@@ -69,6 +69,7 @@ export function MoleculeLab({ initial, onAnalyzed }: Props) {
         <button disabled={loading} type="submit">
           {loading ? "Calculando…" : "Analizar molécula"}
         </button>
+        {loading && <p className="loading-message" role="status">Calculando propiedades moleculares…</p>}
       </form>
 
       {error && <p className="error-message" role="alert">{error}</p>}

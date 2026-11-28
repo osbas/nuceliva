@@ -147,12 +147,31 @@ function getErrorDetail(payload: unknown): string | undefined {
 }
 
 async function postJson<T>(path: string, value: unknown, schema: z.ZodType<T>): Promise<T> {
-  const response = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(value),
-  });
-  const payload: unknown = await response.json();
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 25_000);
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(value),
+      signal: controller.signal,
+    });
+  } catch (caught: unknown) {
+    if (caught instanceof DOMException && caught.name === "AbortError") {
+      throw new Error("La solicitud tardó demasiado. Revisa la conexión e inténtalo de nuevo.");
+    }
+    throw new Error("No se pudo conectar con Àtom. Revisa tu conexión e inténtalo de nuevo.");
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("El servidor devolvió una respuesta inválida. Inténtalo de nuevo.");
+  }
   if (!response.ok) {
     throw new Error(getErrorDetail(payload) ?? "No se pudo completar la solicitud.");
   }

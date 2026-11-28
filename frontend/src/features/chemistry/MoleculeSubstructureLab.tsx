@@ -38,7 +38,7 @@ export function MoleculeSubstructureLab({ initial, onAnalyzed }: Props) {
   }
 
   return (
-    <section className="lab-card" aria-labelledby="substructure-title">
+    <section className="lab-card" id="substructure-lab" aria-labelledby="substructure-title">
       <div className="card-heading">
         <span className="card-icon" aria-hidden="true">⌕</span>
         <div>
@@ -46,7 +46,7 @@ export function MoleculeSubstructureLab({ initial, onAnalyzed }: Props) {
           <p>Encuentra un patrón SMARTS dentro de una molécula.</p>
         </div>
       </div>
-      <form className="lab-form compact-form" onSubmit={handleSubmit}>
+      <form aria-busy={loading} className="lab-form compact-form" onSubmit={handleSubmit}>
         <label htmlFor="substructure-target">Molécula objetivo (SMILES)</label>
         <input
           id="substructure-target"
@@ -75,6 +75,7 @@ export function MoleculeSubstructureLab({ initial, onAnalyzed }: Props) {
         <button disabled={loading} type="submit">
           {loading ? "Buscando…" : "Buscar patrón"}
         </button>
+        {loading && <p className="loading-message" role="status">Buscando coincidencias…</p>}
       </form>
       {error && <p className="error-message" role="alert">{error}</p>}
       {result && (

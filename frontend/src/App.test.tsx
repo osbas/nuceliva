@@ -485,6 +485,35 @@ describe("Àtom learning labs", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
   });
 
+  it("announces loading and prevents a duplicate molecule submission", async () => {
+    fetchMock.mockImplementation(
+      () => new Promise<Response>(() => undefined),
+    );
+    render(<App />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Estructura SMILES" }), {
+      target: { value: "CCO" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Analizar molécula" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("Calculando propiedades moleculares");
+    expect(screen.getByRole("button", { name: "Calculando…" })).toBeDisabled();
+  });
+
+  it("shows a clear retryable message when the API is unreachable", async () => {
+    fetchMock.mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<App />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Estructura SMILES" }), {
+      target: { value: "CCO" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Analizar molécula" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "No se pudo conectar con Àtom",
+    );
+  });
+
   it("offers a guided path, molecular comparison, and optional tutor", () => {
     render(<App />);
 

@@ -322,6 +322,9 @@ def tutor(request: TutorRequest) -> TutorResponse:
     return TutorResponse(**asdict(result))
 
 
+app.mount("/", StaticFiles(directory=str(STATIC_DIR)), name="frontend-assets")
+
+
 if __name__ == "__main__":
     import uvicorn
 

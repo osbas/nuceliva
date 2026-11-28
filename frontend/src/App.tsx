@@ -143,12 +143,29 @@ function App() {
   return (
     <div className="app-shell">
       <header className="page-header">
-        <p className="eyebrow">Laboratorio de aprendizaje</p>
-        <h1>Àtom</h1>
-        <p className="intro">
-          Bioinformática paso a paso. Explora moléculas y secuencias, compara resultados y guarda
-          tus análisis en este navegador.
-        </p>
+        <div className="header-brand">
+          <div className="header-mark" aria-hidden="true">
+            <span />
+          </div>
+          <div>
+            <h1>Àtom</h1>
+            <p className="intro">
+              Bioinformática paso a paso. Explora moléculas y secuencias, compara resultados y guarda
+              tus análisis en este navegador.
+            </p>
+          </div>
+        </div>
+        <aside className="header-status" aria-label="Resumen del laboratorio">
+          <span className="header-status-label">Laboratorio educativo</span>
+          <strong>RDKit + Biopython</strong>
+          <span>Local y sin cuenta</span>
+        </aside>
+        <nav className="quick-nav" aria-label="Navegación del laboratorio">
+          <a href="#learning-path-title">Aprender</a>
+          <a href="#molecule-lab">Moléculas</a>
+          <a href="#sequence-lab">Secuencias</a>
+          <a href="#project-title">Proyectos</a>
+        </nav>
       </header>
 
       <main className="workspace">

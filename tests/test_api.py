@@ -1,3 +1,4 @@
+import re
 from types import SimpleNamespace
 
 import pytest
@@ -23,6 +24,15 @@ def test_homepage_and_static_file_are_served() -> None:
     assert response.status_code == 200
     assert 'id="root"' in response.text
     assert "/assets/" in response.text
+
+
+def test_compiled_frontend_assets_are_served_from_root_paths() -> None:
+    homepage = client.get("/")
+    asset_paths = re.findall(r'(?:src|href)="([^"]+\.(?:js|css))"', homepage.text)
+
+    assert len(asset_paths) == 2
+    assert all(client.get(path).status_code == 200 for path in asset_paths)
+    assert client.get("/fonts/atkinson-hyperlegible-400-latin.woff2").status_code == 200
 
 
 def test_molecule_endpoint_returns_descriptors_and_svg() -> None:

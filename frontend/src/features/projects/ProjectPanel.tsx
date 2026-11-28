@@ -62,8 +62,10 @@ export function ProjectPanel({ project, onLoad }: Props) {
     const link = document.createElement("a");
     link.href = url;
     link.download = "atom-project.json";
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(url);
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
     setError(null);
     setMessage("Se descargó el archivo JSON del proyecto.");
   }

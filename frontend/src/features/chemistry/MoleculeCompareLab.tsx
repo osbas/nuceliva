@@ -39,7 +39,7 @@ export function MoleculeCompareLab({ initial, onAnalyzed }: Props) {
           <p>Explora similitud estructural con fingerprints Morgan.</p>
         </div>
       </div>
-      <form className="lab-form compact-form" onSubmit={handleSubmit}>
+      <form aria-busy={loading} className="lab-form compact-form" onSubmit={handleSubmit}>
         <label htmlFor="smiles-a">Primera molécula</label>
         <input
           id="smiles-a"
@@ -65,6 +65,7 @@ export function MoleculeCompareLab({ initial, onAnalyzed }: Props) {
         <button disabled={loading} type="submit">
           {loading ? "Comparando…" : "Comparar"}
         </button>
+        {loading && <p className="loading-message" role="status">Comparando estructuras…</p>}
       </form>
       {error && <p className="error-message" role="alert">{error}</p>}
       {result && (

@@ -16,3 +16,15 @@ htmlcov/
 frontend/node_modules/
 frontend/.vite/
 static/*
+
+# Local agent and design tooling
+.impeccable/
+.kiro/
+.opencode/
+.github/agents/impeccable-*.agent.md
+.github/hooks/impeccable.json
+.github/skills/impeccable/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

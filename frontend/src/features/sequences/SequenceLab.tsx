@@ -165,7 +165,7 @@ export function SequenceLab({
         </div>
       </div>
 
-      <form className="lab-form" onSubmit={handleSubmit}>
+      <form aria-busy={loading} className="lab-form" onSubmit={handleSubmit}>
         <label htmlFor="sequence">Secuencia de ADN</label>
         <textarea
           autoCapitalize="off"
@@ -192,6 +192,7 @@ export function SequenceLab({
         <button disabled={loading} type="submit">
           {loading ? "Analizando…" : "Analizar secuencia"}
         </button>
+        {loading && <p className="loading-message" role="status">Analizando la secuencia…</p>}
       </form>
 
       {error && <p className="error-message" role="alert">{error}</p>}
@@ -251,6 +252,7 @@ export function SequenceLab({
           <button className="secondary-button" disabled={featuresLoading} onClick={handleFeatures} type="button">
             {featuresLoading ? "Buscando…" : "Explorar seis marcos y ORFs"}
           </button>
+          {featuresLoading && <p className="loading-message" role="status">Buscando marcos y ORFs…</p>}
           <div className="sequence-exploration-controls">
             <label htmlFor="gc-window-size">Tamaño de ventana (bases)</label>
             <input
@@ -301,6 +303,7 @@ export function SequenceLab({
             >
               {explorationLoading ? "Calculando…" : "Explorar GC y motivos"}
             </button>
+            {explorationLoading && <p className="loading-message" role="status">Calculando GC y motivos…</p>}
           </div>
           {exploration && (
             <div className="advanced-results">
@@ -390,6 +393,7 @@ export function SequenceLab({
             >
               {alignmentLoading ? "Alineando…" : "Alinear secuencias"}
             </button>
+            {alignmentLoading && <p className="loading-message" role="status">Alineando las secuencias…</p>}
             {alignment && (
               <div className="alignment-results" aria-live="polite">
                 <dl className="result-list">

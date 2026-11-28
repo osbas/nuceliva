@@ -43,7 +43,7 @@ export function TutorPanel() {
           <p>Pregunta sobre los conceptos; los cálculos los realizan las herramientas científicas.</p>
         </div>
       </div>
-      <form className="lab-form" onSubmit={handleSubmit}>
+      <form aria-busy={loading} className="lab-form" onSubmit={handleSubmit}>
         <label htmlFor="tutor-lesson">Tema</label>
         <select
           id="tutor-lesson"
@@ -96,6 +96,7 @@ export function TutorPanel() {
         <button disabled={loading} type="submit">
           {loading ? "Consultando…" : "Preguntar al tutor"}
         </button>
+        {loading && <p className="loading-message" role="status">Consultando al tutor…</p>}
       </form>
       {error && <p className="error-message" role="alert">{error}</p>}
       {result && (
